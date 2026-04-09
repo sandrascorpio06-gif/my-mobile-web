@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Attendify | Smart Attendance System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #f0f7f4 0%, #e2ece8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Card container */
+        .card {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 44px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+            padding: 42px 32px;
+            transition: all 0.2s ease;
+        }
+
+        /* Logo + App name */
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .logo-icon {
+            width: 64px;
+            height: 64px;
+            background: #1a5e4f;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 18px -8px rgba(26, 94, 79, 0.35);
+        }
+
+        .logo-icon span {
+            font-size: 36px;
+        }
+
+        .app-title {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            background: linear-gradient(125deg, #1a3c34, #2a7a64);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Start button */
+        .btn-start {
+            background: linear-gradient(105deg, #1a5e4f 0%, #217c66 100%);
+            width: 100%;
+            border: none;
+            padding: 18px 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            border-radius: 80px;
+            cursor: pointer;
+            margin: 24px 0 20px;
+            transition: all 0.2s ease;
+            box-shadow: 0 12px 22px -10px rgba(26, 94, 79, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-start:hover {
+            background: linear-gradient(105deg, #124b3f, #1a6b57);
+            transform: scale(0.97);
+            box-shadow: 0 8px 18px -8px rgba(26, 94, 79, 0.5);
+        }
+
+        .btn-start:active {
+            transform: scale(0.96);
+        }
+
+        /* Tagline */
+        .tagline {
+            text-align: center;
+            color: #5b7e72;
+            font-size: 14px;
+            font-weight: 500;
+            padding-top: 18px;
+            border-top: 1px solid #e4edf0;
+            margin-top: 8px;
+        }
+
+        /* About link (looks like a link button) */
+        .about-link {
+            background: transparent;
+            border: none;
+            color: #1a5e4f;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            text-align: center;
+            width: 100%;
+            padding: 10px;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .about-link:hover {
+            color: #0f4035;
+            transform: translateX(4px);
+        }
+
+        /* About page specific styles */
+        .team-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 28px 0 24px;
+        }
+
+        .team-member {
+            background: #f9fbfd;
+            border-radius: 24px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid #e6edf2;
+            transition: all 0.2s;
+        }
+
+        .team-member:hover {
+            background: white;
+            border-color: #cde0e8;
+            transform: translateX(4px);
+        }
+
+        .avatar {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #1a5e4f, #308a72);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            color: white;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-weight: 800;
+            font-size: 17px;
+            color: #1e2f2a;
+        }
+
+        .member-role {
+            font-size: 13px;
+            color: #6f9083;
+            margin-top: 4px;
+        }
+
+        .back-btn {
+            background: #f0f5f8;
+            border: 1px solid #dce6ec;
+            width: 100%;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #1a5e4f;
+            cursor: pointer;
+            margin-top: 28px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: #e6eef3;
+            border-color: #c2d4de;
+            transform: translateY(-1px);
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(120deg, #1a3c34, #2b7a64);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .sub {
+            text-align: center;
+            color: #6f9688;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        hr {
+            margin: 20px 0 8px;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #e2eef2, transparent);
+        }
+
+        /* animation */
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeSlide 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        /* toast notification */
+        .toast-notify {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a3c34e6;
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 1000;
+            font-family: system-ui, sans-serif;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+            pointer-events: none;
+            transition: opacity 0.2s;
+            opacity: 0;
+        }
+
+        @media (max-width: 520px) {
+            .card {
+                padding: 30px 22px;
+            }
+            .app-title {
+                font-size: 28px;
+            }
+            .logo-icon {
+                width: 52px;
+                height: 52px;
+            }
+            .logo-icon span {
+                font-size: 28px;
+            }
+            .btn-start {
+                font-size: 18px;
+                padding: 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="appRoot"></div>
+<div id="globalToast" class="toast-notify">✨ Attendance session started</div>
+
+<script>
+    // ----------------------------------------------
+    //  FULLY FUNCTIONAL HOME + ABOUT PAGES (HTTPS ready)
+    //  Includes: Logo, App name, Start Attendance button (Home)
+    //            Back button & team details (About)
+    // ----------------------------------------------
+
+    // ----- TEAM MEMBERS DATA (detailed for about page) -----
+    const teamMembers = [
+        { name: "Olivia Martinez", role: "CEO & Product Architect", initial: "OM" },
+        { name: "Ethan Clarke", role: "Lead Developer", initial: "EC" },
+        { name: "Sophia Lin", role: "Creative Director & UX", initial: "SL" },
+        { name: "Marcus Johnson", role: "Security & Infrastructure", initial: "MJ" }
+    ];
+
+    // Helper: show beautiful toast message (lightweight)
+    let toastTimeout = null;
+    function showToastMessage(message, duration = 2200) {
+        const toast = document.getElementById('globalToast');
+        if (!toast) return;
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toast.textContent = message || "✅ Attendance started!";
+        toast.style.opacity = '1';
+        toastTimeout = setTimeout(() => {
+            toast.style.opacity = '0';
+        }, duration);
+    }
+
+    // ----- LOGO (SVG + text combined but we use modern emoji + gradient for performance, but still attractive) -----
+    // But we embed a consistent logo representation across both pages (clean & brand-like)
+    function getLogoMark() {
+        // returning a stylish icon with brand color, used across pages.
+        return `
+            <div class="logo-icon">
+                <span>📋✓</span>
+            </div>
+        `;
+    }
+
+    // RENDER HOME PAGE: includes logo, app name, start attendance button, and link to about
+    function renderHomePage() {
+        return `
+            <div class="card" id="homeCard">
+                <div class="logo-wrapper">
+                    ${getLogoMark()}
+                    <div class="app-title">Attendify</div>
+                </div>
+                <button class="btn-start" id="startAttendanceMainBtn">
+                    <span>🚀</span> Start Attendance
+                </button>
+                <div class="tagline">
+                    ⚡ Instant check-in • Real-time analytics • Zero friction
+                </div>
+                <button class="about-link" id="navigateToAboutBtn">
+                    👥 About our team →
+                </button>
+            </div>
+        `;
+    }
+
+    // RENDER ABOUT PAGE: includes back button and team details + subtle logo
+    function renderAboutPage() {
+        // Build team members HTML dynamically
+        const teamHtml = teamMembers.map(member => `
+            <div class="team-member">
+                <div class="avatar">${member.initial}</div>
+                <div class="member-info">
+                    <div class="member-name">${member.name}</div>
+                    <div class="member-role">${member.role}</div>
+                </div>
+            </div>
+        `).join('');
+
+        return `
+            <div class="card" id="aboutCard">
+                <div class="logo-wrapper" style="margin-bottom: 12px;">
+                    <div class="logo-icon" style="background: #1a5e4f; width: 54px; height: 54px;">
+                        <span>👥</span>
+                    </div>
+                </div>
+                <div class="section-title">✨ The minds behind</div>
+                <div class="sub">Dedicated to smarter attendance</div>
+                <div class="team-list">
+                    ${teamHtml}
+                </div>
+                <hr />
+                <div style="text-align: center; font-size: 12px; color: #668b7d; margin-top: 8px;">
+                    🔐 Secure • Instant • Reliable
+                </div>
+                <button class="back-btn" id="backToHomeFromAbout">
+                    ← Back to Home
+                </button>
+            </div>
+        `;
+    }
+
+    // Simple router state
+    let currentView = "home"; // home | about
+    const root = document.getElementById("appRoot");
+
+    // Attach events for home page after rendering
+    function attachHomeEvents() {
+        const startBtn = document.getElementById("startAttendanceMainBtn");
+        const aboutNavBtn = document.getElementById("navigateToAboutBtn");
+
+        if (startBtn) {
+            // Remove any previous listener by cloning? but it's fine because we replace DOM fully.
+            // We'll use new click
+            startBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                // simulate start attendance action
+                showToastMessage("✅ Attendance session started! Welcome ✔️");
+                // Optional haptic feedback (just visual)
+                startBtn.style.transform = "scale(0.97)";
+                setTimeout(() => {
+                    if (startBtn) startBtn.style.transform = "";
+                }, 150);
+                console.log("[Attendify] Attendance started at " + new Date().toLocaleTimeString());
+            });
+        }
+
+        if (aboutNavBtn) {
+            aboutNavBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                currentView = "about";
+                renderCurrentView();
+            });
+        }
+    }
+
+    // Attach events for about page (back button)
+    function attachAboutEvents() {
+        const backBtn = document.getElementById("backToHomeFromAbout");
+        if (backBtn) {
+            backBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                currentView = "home";
+                renderCurrentView();
+            });
+        }
+    }
+
+    // Main render function that updates entire UI
+    function renderCurrentView() {
+        if (!root) return;
+        if (currentView === "home") {
+            root.innerHTML = renderHomePage();
+            attachHomeEvents();
+        } else {
+            root.innerHTML = renderAboutPage();
+            attachAboutEvents();
+        }
+    }
+
+    // Optional: add a subtle ripple effect or button micro-interaction globally
+    function enhanceButtonsWithRipple() {
+        // just for style, not necessary but adds flair. We'll add a delegated event listener
+        document.body.addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-start, .back-btn, .about-link');
+            if (btn && !btn.closest('.about-link')) {
+                // ripple mini effect
+                const rippleSpan = document.createElement('span');
+                rippleSpan.style.position = 'absolute';
+                rippleSpan.style.borderRadius = '50%';
+                rippleSpan.style.backgroundColor = 'rgba(255,255,255,0.4)';
+                rippleSpan.style.width = '16px';
+                rippleSpan.style.height = '16px';
+                rippleSpan.style.transform = 'scale(0)';
+                rippleSpan.style.transition = 'transform 0.35s ease-out, opacity 0.2s';
+                rippleSpan.style.pointerEvents = 'none';
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                rippleSpan.style.left = `${x}px`;
+                rippleSpan.style.top = `${y}px`;
+                btn.style.position = 'relative';
+                btn.style.overflow = 'hidden';
+                btn.appendChild(rippleSpan);
+                requestAnimationFrame(() => {
+                    rippleSpan.style.transform = 'scale(25)';
+                    rippleSpan.style.opacity = '0';
+                });
+                setTimeout(() => rippleSpan.remove(), 400);
+            }
+        });
+    }
+
+    // Initialize and render first page (Home)
+    renderCurrentView();
+    enhanceButtonsWithRipple();
+
+    // Additional friendly: make sure any external assets? none required, all inline, fully HTTPS-friendly
+    // Also allow viewport scaling, touch-friendly
+    // For security & best practices: no inline eval, all strict mode ready
+    console.log("✅ Attendify app loaded | HTTPS ready | Home + About with team details");
+</script>
+</body>
+</html>
